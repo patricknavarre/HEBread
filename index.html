@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Hebrew reading practice</title>
+<meta name="claude:search" content="A Hebrew reading trainer for beginners and bar or bat mitzvah students. Pick a letter and a vowel (nikkud) to see and hear the syllable, study the aleph-bet, take short quizzes and read prayer words syllable by syllable. Large navy letters on a yellow stage with every vowel in red. Also: alef-bet flashcards, nekudot practice.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@500&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15173a);--ink:light-dark(#16205c,#f4f4ff);--soft:light-dark(#eceefb,#24285a);--line:light-dark(#7d84b4,#7f86bd);--vow:light-dark(#d01c1c,#ff8f7d);--sun:#ffcf3a;--navy:#16205c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:24px;line-height:1.1}h2{font-size:32px;line-height:1.05}h3{font-size:18px}
+.w{max-width:1100px;margin:auto;padding-inline:max(4vw,16px)}
+button{font:inherit;color:inherit;background:var(--soft);border:2px solid transparent;border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true],button[aria-current=page]{background:var(--navy);color:#fff;border-color:var(--sun);--vow:#ff9d8c}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+.g{display:inline-grid;font-family:"Noto Serif Hebrew","Times New Roman",serif;font-weight:500;line-height:1.5;direction:rtl;justify-items:start;white-space:nowrap}
+.g>*{grid-area:1/1}.g .v{color:var(--vow)}.g i{font-style:normal;color:transparent}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+section{padding-block:28px 56px}section[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header .w{padding-block:16px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+.stage{background:var(--sun);color:var(--navy);--vow:#c81414}
+.stage .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center;min-height:340px;padding-block:16px}
+.big{font-size:clamp(120px,24vw,230px);text-align:center;line-height:1}
+.stage button{background:var(--navy);color:#fff}.say{font-size:clamp(44px,8vw,76px);font-weight:700;line-height:1.05}
+.stage p{margin-block:6px 14px}
+.pick{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));margin-block:12px 28px}
+.pick button{padding:4px;font-size:14px}.pick .g{font-size:38px;display:grid;justify-content:center}
+.tips{display:grid;gap:12px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:12px}
+@media(max-width:520px){header button{padding-inline:10px;font-size:15px}.stage .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:270px;gap:8px}.pick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<header><div class="w"><h1>Hebrew reading practice</h1>
+<nav aria-label="Sections"><button data-tab="vowels">Vowels</button><button data-tab="letters">Letters</button><button data-tab="practice">Practice</button><button data-tab="words">Words</button></nav>
+<div class="row" role="group" aria-label="Pronunciation"><button data-style="m">Modern</button><button data-style="a">Ashkenazi</button></div></div></header>
+
+<section id="s-vowels" style="padding-top:0">
+<div class="stage"><div class="w"><div class="big" id="big"></div><div><div class="say" id="say" aria-live="polite"></div><p id="about"></p><div class="row"><button id="hear">Hear it</button><button id="mix">Surprise me</button></div><p id="msg" role="status" style="margin-bottom:0"></p></div></div></div>
+<div class="w" style="padding-top:28px">
+<h2>Change the vowel</h2><p>The red part is the vowel. Say the letter first, then the vowel.</p><div class="pick" id="vpick"></div>
+<h2>Change the letter</h2><div class="pick" id="lpick" dir="rtl" style="margin-top:12px"></div>
+<h2>When vowels get tricky</h2><div class="tips">
+<div><h3>Shva has two jobs</h3><p>Sometimes it is silent and closes a syllable. Sometimes it is a very quick sound, as in sh’ma.</p></div>
+<div><h3>Kamatz can say “oh”</h3><p>In a few words kamatz is read “oh”. It looks the same, so learn those words with your teacher.</p></div>
+<div><h3>Patach under a last chet</h3><p>When a word ends in chet with a patach, say the vowel first: “ach”, not “cha”.</p></div>
+<div><h3>Vav can be a vowel</h3><p>With a dot on top it says “oh”. With a dot in its middle it usually says “oo”.</p></div>
+</div></div></section>
+
+<section id="s-letters" hidden><div class="w"><h2>The aleph-bet</h2><p>Hebrew reads from right to left, so start at the top right. “Ch” is the throaty sound in challah.</p><div class="pick" id="abc" dir="rtl"></div>
+<h2>Letters that change at the end of a word</h2><p>Five letters get a new shape. The sound stays the same.</p><div class="pick" id="fin" dir="rtl"></div></div></section>
+
+<style>
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}#opts button{font-size:26px;font-weight:700;min-height:64px;border-color:var(--navy)}
+#opts .yes{background:#0b6b3a;opacity:1}#opts .no{background:#a31212;opacity:1}
+#word{font-size:clamp(64px,13vw,140px)}#syl{display:flex;direction:rtl;flex-wrap:wrap;gap:10px;margin-block:12px}
+#syl button{display:grid;justify-items:center;min-width:76px;font-size:18px;--vow:#ff9d8c}#syl .g{font-size:38px}
+</style>
+<section id="s-practice" hidden style="padding-top:0"><div class="stage"><div class="w"><div class="big" id="qbig"></div><div><h2 id="qask"></h2><p id="qmsg" role="status">Say it out loud, then choose.</p><div id="opts"></div><div class="row" style="margin-top:12px"><button id="next">Next</button><b id="score"></b></div></div></div></div>
+<div class="w" style="padding-top:28px"><h2>What to practice</h2><div class="row" id="modes" style="margin-block:12px 24px"></div><h3>Vowels in the mix</h3><p>Start with two, then add more. Ones you miss come back more often.</p><div class="pick" id="vmix"></div><button id="reset">Clear my progress</button></div></section>
+
+<section id="s-words" hidden style="padding-top:0"><div class="stage"><div class="w" style="grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;align-content:center"><div id="word"></div><div id="syl"></div><p id="mean" role="status">Read it yourself first. Tap a piece to check it.</p><div class="row"><button id="prev">Back</button><button id="show">Show all</button><button id="whear">Hear it</button><button id="wnext">Next word</button></div><p id="wmsg" role="status" style="margin:0"></p></div></div><div class="w" style="padding-top:28px"><h2>Pick a word</h2><div class="pick" id="wlist" dir="rtl" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))"></div></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// char, name, consonant sound (modern), Ashkenazi sound if different, Ashkenazi name
+const L=[['א','Aleph',''],['בּ','Bet','b'],['ב','Vet','v'],['ג','Gimel','g'],['ד','Dalet','d'],['ה','Hey','h'],['ו','Vav','v'],['ז','Zayin','z'],['ח','Chet','ch'],['ט','Tet','t'],['י','Yud','y'],['כּ','Kaf','k'],['כ','Chaf','ch'],['ל','Lamed','l'],['מ','Mem','m'],['נ','Nun','n'],['ס','Samech','s'],['ע','Ayin',''],['פּ','Pey','p'],['פ','Fey','f'],['צ','Tzadi','tz'],['ק','Kuf','k'],['ר','Resh','r'],['שׁ','Shin','sh'],['שׂ','Sin','s'],['תּ','Tav','t'],['ת','Tav, no dot','t','s','Sav']];
+const F=[['ך','Final chaf','ch'],['ם','Final mem','m'],['ן','Final nun','n'],['ף','Final fey','f'],['ץ','Final tzadi','tz']];
+const V=[
+{id:'patach',n:'Patach',k:'\u05B7',s:'ah',as:'father',look:'A flat line under the letter'},
+{id:'kamatz',n:'Kamatz',k:'\u05B8',s:'ah',as:'father',a:'aw',aas:'saw',look:'A small T under the letter'},
+{id:'segol',n:'Segol',k:'\u05B6',s:'eh',as:'bed',look:'Three dots in a triangle'},
+{id:'tzere',n:'Tzere',k:'\u05B5',s:'eh',as:'bed',a:'ay',aas:'day',look:'Two dots side by side'},
+{id:'chirik',n:'Chirik',k:'\u05B4',s:'ee',as:'see',look:'One dot under the letter'},
+{id:'cholam',n:'Cholam',k:'\u05B9',s:'oh',as:'bone',look:'One dot at the top left'},
+{id:'cholamv',n:'Cholam with vav',k:'ו\u05B9',male:1,s:'oh',as:'bone',look:'A vav with a dot on top'},
+{id:'shuruk',n:'Shuruk',k:'ו\u05BC',male:1,s:'oo',as:'boot',look:'A vav with a dot in the middle'},
+{id:'kubutz',n:'Kubutz',k:'\u05BB',s:'oo',as:'boot',look:'Three dots on a slant'},
+{id:'shva',n:'Shva',k:'\u05B0',s:'’',shva:1,look:'Two dots, one above the other'},
+{id:'cpatach',n:'Chataf patach',k:'\u05B2',s:'ah',as:'father',q:1,look:'Patach with a shva beside it'},
+{id:'csegol',n:'Chataf segol',k:'\u05B1',s:'eh',as:'bed',q:1,look:'Segol with a shva beside it'},
+{id:'ckamatz',n:'Chataf kamatz',k:'\u05B3',s:'oh',as:'bone',q:1,look:'Kamatz with a shva beside it'}];
+const W=[['Shalom','peace, hello',[['שָׁ','sha','shaw'],['לוֹם','lom']]],['Shabbat','the day of rest',[['שַׁ','sha'],['בָּת','bat','baws']]],['Torah','the Five Books of Moses',[['תּוֹ','to'],['רָה','rah','raw']]],['Amen','said after a blessing',[['אָ','a','aw'],['מֵן','men','mayn']]],['Baruch','blessed',[['בָּ','ba','baw'],['רוּךְ','ruch']]],['Atah','you',[['אַ','a'],['תָּה','tah','taw']]],['Melech','king',[['מֶ','me'],['לֶךְ','lech']]],['Ha’olam','the world',[['הָ','ha','haw'],['עוֹ','o'],['לָם','lam','lawm']]],['Sh’ma','hear, listen',[['שְׁמַע','sh’ma']]],['Yisrael','Israel',[['יִשְׂ','yis'],['רָ','ra','raw'],['אֵל','el','ayl']]],['Echad','one',[['אֶ','e'],['חָד','chad','chawd']]],['Mitzvah','commandment',[['מִצְ','mitz'],['וָה','vah','vaw']]],['Challah','braided bread',[['חַ','cha'],['לָּה','lah','law']]],['Sefer','book',[['סֵ','se','say'],['פֶר','fer']]],['Lechem','bread',[['לֶ','le'],['חֶם','chem']]],['Kiddush','blessing over wine',[['קִ','ki'],['דּוּשׁ','dush']]]];
+const start={tab:'vowels',st:'m',l:1,v:0,mode:'blend',on:['patach','kamatz','segol','tzere','chirik'],miss:{},right:0,tot:0,w:0};
+let S={...start};try{S={...S,...JSON.parse(localStorage.getItem('hebread')||'{}')}}catch{}
+const hot=window.claude?.hot;if(hot?.data?.st)S={...S,...hot.data};hot?.snapshot?.(()=>S);
+const keep=()=>{try{localStorage.setItem('hebread',JSON.stringify(S))}catch{}};
+const rnd=a=>a[Math.floor(Math.random()*a.length)],mixUp=a=>{for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const cs=l=>S.st=='a'&&l[3]||l[2],vs=v=>S.st=='a'&&v.a||v.s,nm=l=>S.st=='a'&&l[4]||l[1];
+const syl=(l,v)=>v.shva?(cs(l)?cs(l)+'’':'silent'):cs(l)+vs(v);
+const glyph=t=>{const top=t.replace(/ו(\u05B9|\u05BC)/g,'<i>ו</i>').replace(/[\u05B0-\u05BB]/g,'');return `<span class="g" lang="he"><span class="v">${t}</span><span aria-hidden="true">${top}</span></span>`};
+const fits=(l,v)=>!(v.male&&l[1]=='Vav')&&!(v.q&&!'אהחע'.includes(l[0]));
+const mark=(l,v)=>l[0]+(v.id=='cholam'&&l[0]=='ו'?'\u05BA':v.k);
+// Hebrew speech uses the voice installed on the device
+const speech=window.speechSynthesis;let voices=[];const load=()=>{voices=speech?.getVoices()||[]};load();speech?.addEventListener?.('voiceschanged',load);
+function speak(t,out,differs){load();
+ if(differs){out.textContent='The voice only speaks Modern Hebrew, so it would say this one differently.';return}
+ const vo=voices.find(x=>/^(he|iw)/i.test(x.lang));
+ if(!vo){out.textContent='No Hebrew voice was found on this device. Follow the spelled sound.';return}
+ out.textContent='';const u=new SpeechSynthesisUtterance(t);u.voice=vo;u.lang=vo.lang;u.rate=.7;speech.cancel();speech.speak(u)}
+
+function build(){const l=L[S.l];if(!fits(l,V[S.v]))S.v=0;const v=V[S.v];
+ $('big').innerHTML=glyph(mark(l,v));$('say').textContent=syl(l,v);
+ const as=S.st=='a'&&v.aas||v.as;
+ $('about').textContent=v.shva?`${nm(l)} + ${v.n}. ${v.look}. Either silent or very quick.`:`${nm(l)}${cs(l)?'':' (silent)'} + ${v.n}. ${v.look}. ${v.q?'A quick “':'“'}${vs(v)}”, as in ${as}.`;
+ $('msg').textContent='';
+ $('vpick').innerHTML=V.map((v,i)=>`<button data-v="${i}" aria-pressed="${i==S.v}" ${fits(l,v)?'':'disabled'}>${glyph(fits(l,v)?mark(l,v):'א'+v.k)}${v.n}<br><b>${v.shva?'quick or silent':vs(v)}</b></button>`).join('');
+ $('lpick').innerHTML=L.map((l,i)=>`<button data-l="${i}" aria-pressed="${i==S.l}">${glyph(l[0])}<span dir="ltr">${nm(l)}</span></button>`).join('')}
+function abc(){const c=(l,i)=>`<button ${i<0?'disabled style="opacity:1"':`data-go="${i}"`}>${glyph(l[0])}<span dir="ltr">${nm(l)}<br><b>${cs(l)||'silent'}</b></span></button>`;$('abc').innerHTML=L.map(c).join('');$('fin').innerHTML=F.map(l=>c(l,-1)).join('')}
+
+let Q=null;
+const pool=a=>{const p=[];for(const x of a)for(let i=0;i<1+2*Math.min(3,S.miss[x.id||x[0]]||0);i++)p.push(x);return p};
+function ask(){const vv=V.filter(v=>S.on.includes(v.id));let l,v,ans,o=new Set(),key,old=Q?.t,t,n=0;
+ do{l=S.mode=='letter'?rnd(pool(L)):rnd(L);v=rnd(pool(vv));if(S.mode!='letter')while(!fits(l,v))l=rnd(L);t=S.mode=='letter'?l[0]:mark(l,v)}while(t==old&&++n<9);
+ const sounds=[...new Set(V.filter(v=>!v.shva).map(vs))];
+ if(S.mode=='letter'){ans=cs(l)||'silent';key=l[0];o.add(ans);while(o.size<4)o.add(cs(rnd(L))||'silent')}
+ else if(S.mode=='vowel'){ans=vs(v);key=v.id;o.add(ans);while(o.size<4)o.add(rnd(sounds))}
+ else{ans=syl(l,v);key=v.id;o.add(ans);while(o.size<3)o.add(cs(l)+rnd(sounds));while(o.size<4)o.add(syl(rnd(L),v))}
+ Q={t,ans,key,done:0,info:S.mode=='letter'?`${nm(l)}: ${ans}`:`${nm(l)} + ${v.n} = ${syl(l,v)}`};
+ $('qbig').innerHTML=glyph(t);$('qask').textContent={blend:'Read it',vowel:'What does the vowel say?',letter:'What does the letter say?'}[S.mode];$('qmsg').textContent='Say it out loud, then choose.';
+ $('opts').innerHTML=mixUp([...o]).map(x=>`<button data-a="${x}">${x}</button>`).join('');$('next').textContent='Skip';side()}
+function side(){$('score').textContent=S.tot?`${S.right} of ${S.tot} right`:'';
+ $('modes').innerHTML=[['blend','Letter + vowel'],['vowel','Vowels only'],['letter','Letters only']].map(m=>`<button data-mode="${m[0]}" aria-pressed="${S.mode==m[0]}">${m[1]}</button>`).join('');
+ $('vmix').innerHTML=V.filter(v=>!v.shva&&!v.q).map(v=>`<button data-on="${v.id}" aria-pressed="${S.on.includes(v.id)}">${glyph('ב'+v.k)}${v.n}<br><b>${vs(v)}</b></button>`).join('')}
+
+const py=p=>S.st=='a'&&p[2]||p[1];let open=new Set();
+function word(){const w=W[S.w],all=open.size==w[2].length;$('word').innerHTML=glyph(w[2].map(p=>p[0]).join(''));
+ $('syl').innerHTML=w[2].map((p,i)=>`<button data-p="${i}">${glyph(p[0])}<span dir="ltr">${open.has(i)?py(p):'?'}</span></button>`).join('');
+ $('mean').textContent=all?`${w[2].map(py).join('-')}: ${w[1]}`:'Read it yourself first. Tap a piece to check it.';$('wmsg').textContent='';
+ $('wlist').innerHTML=W.map((w,i)=>`<button data-w="${i}" aria-pressed="${i==S.w}">${glyph(w[2].map(p=>p[0]).join(''))}<span class="sr" dir="ltr">${w[1]}</span></button>`).join('')}
+const goW=i=>{S.w=(i+W.length)%W.length;open=new Set();word()};
+function tab(t,push){if(!$('s-'+t))t='vowels';S.tab=t;for(const s of document.querySelectorAll('section'))s.hidden=s.id!='s-'+t;for(const b of document.querySelectorAll('[data-tab]'))b.dataset.tab==t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(push)location.hash=t}
+function all(){for(const b of document.querySelectorAll('[data-style]'))b.setAttribute('aria-pressed',b.dataset.style==S.st);build();abc();ask();word()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,had=Object.keys(d)[0];
+ if(d.tab)tab(d.tab,1);
+ else if(d.style){S.st=d.style;all()}
+ else if(d.v)S.v=+d.v,build();else if(d.l)S.l=+d.l,build();
+ else if(d.go){S.l=+d.go;build();tab('vowels',1);scrollTo(0,0)}
+ else if(d.mode)S.mode=d.mode,ask();
+ else if(d.on){const on=S.on.includes(d.on);if(on&&S.on.length==1)return;S.on=on?S.on.filter(x=>x!=d.on):[...S.on,d.on];ask()}
+ else if(d.a&&!Q.done){Q.done=1;const ok=d.a==Q.ans;S.tot++;if(ok){S.right++;S.miss[Q.key]=Math.max(0,(S.miss[Q.key]||0)-1)}else S.miss[Q.key]=(S.miss[Q.key]||0)+1;
+  for(const x of $('opts').children){x.disabled=true;if(x.dataset.a==Q.ans)x.className='yes';else if(x==b)x.className='no'}
+  $('qmsg').textContent=(ok?'Yes! ':'Not yet. ')+Q.info;$('next').textContent='Next';$('score').textContent=`${S.right} of ${S.tot} right`;$('next').focus()}
+ else if(d.p)open.add(+d.p),word();else if(d.w)goW(+d.w),scrollTo(0,0);
+ else if(b.id=='hear'){const l=L[S.l],v=V[S.v];speak(mark(l,v),$('msg'),S.st=='a'&&(v.a||l[3]))}
+ else if(b.id=='mix'){do{S.l=Math.floor(Math.random()*L.length);S.v=Math.floor(Math.random()*9)}while(!fits(L[S.l],V[S.v]));build()}
+ else if(b.id=='next')ask();else if(b.id=='prev')goW(S.w-1);else if(b.id=='wnext')goW(S.w+1);
+ else if(b.id=='show'){open=new Set(W[S.w][2].keys());word()}
+ else if(b.id=='whear')speak(W[S.w][2].map(p=>p[0]).join(''),$('wmsg'),S.st=='a'&&W[S.w][2].some(p=>p[2]));
+ else if(b.id=='reset'){S.miss={};S.right=S.tot=0;ask()}
+ if(['v','l','mode','on','p','w'].includes(had))document.querySelector(`[data-${had}="${d[had]}"]`)?.focus({preventScroll:true});
+ keep()});
+addEventListener('hashchange',()=>tab(location.hash.slice(1)||'vowels'));
+all();tab(location.hash.slice(1)||S.tab);
+}
+</script></body></html>
